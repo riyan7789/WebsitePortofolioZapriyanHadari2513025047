@@ -1,0 +1,390 @@
+/* styles.css */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffffde;
+  color: #333333;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+body.dark-mode {
+  background-color: #000000;
+  color: #f0f0f084;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #8cca04;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.737);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+body.dark-mode header {
+  background-color: #2d2d44;
+}
+
+.top-nav {
+  display: flex;
+  gap: 0.2rem; /* Mengurangi jarak antar ikon menjadi lebih rapat */
+  justify-content: flex-end; /* Memastikan ikon berada di pojok kanan */
+  align-items: center;
+}
+
+.top-nav a {
+  margin-right: 0; /* Menghapus margin-right yang tidak perlu */
+  text-decoration: none;
+  color: #67a300;
+  font-weight: bold;
+  transition: color 0.3s;
+  padding: 0.3rem; /* Mengurangi padding agar ikon lebih dekat */
+}
+
+body.dark-mode .top-nav a {
+  color: #7e9cff;
+}
+
+.top-nav a:hover {
+  color: #007bff;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #004d80;
+}
+
+body.dark-mode .header-title {
+  color: #7ecbff;
+}
+
+.content-section {
+  padding: 2rem;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.main-content.home-flex {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.info-box,
+.slideshow-box {
+  background-color: #ffffffea;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.689);
+  flex: 1 1 50%;
+  min-width: 300px;
+  max-width: 500px;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+body.dark-mode .info-box,
+body.dark-mode .slideshow-box {
+  background-color: #2c2c44;
+  color: #f0f0f0;
+}
+
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.mySlides {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  user-select: none;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.next {
+  right: 10px;
+}
+
+.prev {
+  left: 10px;
+}
+
+.task {
+  background-color: #fff;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .task {
+  background-color: #2c2c44;
+  color: #f0f0f0;
+}
+
+.task h3 {
+  margin-top: 0;
+  color: #007bff;
+}
+
+.files a,
+.video a {
+  text-decoration: none;
+  color: #005fa3;
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.files a:hover,
+.video a:hover {
+  color: #007bff;
+}
+
+#kontak-content ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+#kontak-content li {
+  margin-bottom: 0.5rem;
+}
+
+footer {
+  display: flex;
+  color: #005fa3;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #8cca04;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Menambahkan bayangan seperti header */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.dark-mode footer {
+  background-color: #2a2a40;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Tambah bayangan untuk mode gelap */
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icons a {
+  font-size: 1.5rem;
+  color: #005fa3;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #007bff;
+}
+
+#darkToggle {
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  color: #004d80;
+  font-size: 1.2rem;
+  margin-left: 1rem;
+}
+
+body.dark-mode #darkToggle {
+  color: #7ecbff;
+}
+
+/* Preloader */
+#preloader {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #f0f8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+body.dark-mode #preloader {
+  background: #1e1e2f;
+}
+
+.loader {
+  border: 6px solid #e0f0ff;
+  border-top: 6px solid #007bff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Riwayat Pendidikan */
+.education-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.edu-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  width: 180px;
+  transition: background 0.3s;
+}
+
+body.dark-mode .edu-card {
+  background: #2c2c44;
+}
+
+.edu-photo {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+  border: 3px solid #007bff;
+}
+
+.edu-card strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.edu-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+body.dark-mode .edu-card p {
+  color: #ddd;
+}
+
+/*Tampilan Mobile*/
+@media (max-width: 768px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+  }
+
+  .header-title {
+    font-size: 1rem; /* Ukuran seperti "Kontak Saya" di footer */
+    flex: 1;
+  }
+
+  .top-nav {
+    display: flex;
+    gap: 0.2rem; /* Biar sejajar seperti ikon di footer */
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .top-nav a,
+  #darkToggle {
+    font-size: 1rem; /* Sesuai dengan ikon di footer */
+    padding: 0.3rem;
+    color: #005fa3;
+  }
+
+  .top-nav .menu-text {
+    display: none; /* Hanya tampilkan ikon */
+  }
+
+  .main-content.home-flex {
+    flex-direction: column; /* Tampilkan kotak secara vertikal */
+    align-items: center; /* Letakkan di tengah halaman */
+    margin-top: 1rem;
+  }
+
+  .info-box,
+  .slideshow-box {
+    width: 90%;
+    max-width: 400px;
+  }
+
+  footer h3 {
+    font-size: 1rem;
+    margin: 0;
+  }
+}
